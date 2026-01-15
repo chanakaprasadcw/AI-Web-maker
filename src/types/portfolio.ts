@@ -106,6 +106,42 @@ export interface PortfolioData {
   // QR Code
   qrCodeEnabled?: boolean;
   qrCodeStyle?: 'square' | 'rounded' | 'dots';
+
+  // iFrames
+  iframes?: {
+    title: string;
+    url: string;
+    height?: string;
+  }[];
+
+  // Banner/Header
+  banner?: {
+    enabled?: boolean;
+    backgroundColor?: string;
+    textColor?: string;
+    message?: string;
+  };
+
+  // Advanced Settings
+  advanced?: {
+    customCSS?: string;
+    customJS?: string;
+    googleAnalytics?: string;
+    facebookPixel?: string;
+  };
+
+  // Fonts
+  fonts?: {
+    headingFont?: string;
+    bodyFont?: string;
+    fontSize?: string;
+  };
+
+  // Template Selection
+  template?: 'modern' | 'classic' | 'minimal' | 'creative' | 'corporate';
+
+  // Enabled Sections
+  enabledSections?: string[];
 }
 
 export type SectionType =

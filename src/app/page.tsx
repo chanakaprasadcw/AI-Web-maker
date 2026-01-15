@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Sidebar from '@/components/Sidebar';
 import FormSection from '@/components/FormSection';
+import LivePreview from '@/components/LivePreview';
 import { PortfolioData, SectionType } from '@/types/portfolio';
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
     coverType: 'image',
   });
   const [isGenerating, setIsGenerating] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
 
   const handleUpdateData = (data: Partial<PortfolioData>) => {
     setPortfolioData(prev => ({ ...prev, ...data }));
@@ -70,7 +72,7 @@ export default function Home() {
         activeSection={activeSection}
         onSectionChange={setActiveSection}
       />
-      <main className="flex-1 ml-64 p-8">
+      <main className={`flex-1 ml-64 p-8 transition-all ${showPreview ? 'mr-[33.333vw]' : ''}`}>
         <div className="max-w-6xl mx-auto">
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-white mb-2">
@@ -110,6 +112,12 @@ export default function Home() {
           </div>
         </div>
       </main>
+
+      <LivePreview
+        data={portfolioData}
+        isVisible={showPreview}
+        onToggle={() => setShowPreview(!showPreview)}
+      />
     </div>
   );
 }
